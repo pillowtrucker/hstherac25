@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the browser version of the VT100 console into vt100/dist/.
-# Needs GHC's WebAssembly toolchain (https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta,
-# FLAVOUR=9.12; `source ~/.ghc-wasm/env`) and npm.
+# Needs GHC's WebAssembly toolchain (vt100/install-ghc-wasm.sh, then
+# `source ~/.ghc-wasm/env`) and npm.
 # Serve vt100/dist/ with any static web server, e.g. `python3 -m http.server -d vt100/dist`.
 # SOURCE_URL: repository URL for the page's footer link; unset, the page names no repository.
 # The page always carries its own source (source.tar.gz) and LICENSE.txt: it is AGPL-3.0.
