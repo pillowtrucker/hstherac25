@@ -25,7 +25,7 @@ src=$stage/src
 mkdir -p "$src/vt100"
 cd "$root"
 cp -r src-lib csrc test LICENSE CHANGELOG.md "$src/"
-cp -r vt100/src vt100/hs vt100/test vt100/tools vt100/web vt100/build-web.sh "$src/vt100/"
+cp -r vt100/src vt100/hs vt100/test vt100/tools vt100/web vt100/build-web.sh vt100/install-ghc-wasm.sh "$src/vt100/"
 rm -rf "$src/vt100/web/node_modules"
 mv "$src/src-lib/HsTherac25.hs" "$src/src-lib/Therac25.hs"
 sed -e 's/^author:.*/author:             -/' -e 's/^maintainer:.*/maintainer:         -/' \

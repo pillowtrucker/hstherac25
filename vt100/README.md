@@ -29,12 +29,14 @@ opening `index.html` from disk won't load the module. The page names no reposito
 repository variable `SOURCE_URL` is set. Set `DEPLOY_PAGES` to `true` (and
 Settings → Pages → Source: GitHub Actions) to also publish pushes to `main` on GitHub Pages.
 
-To build it yourself you need GHC's WebAssembly toolchain,
-[ghc-wasm-meta](https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta), flavour 9.12
-(`SOURCE_URL=... vt100/build-web.sh` for a footer link to the source):
+To build it yourself, install GHC's WebAssembly toolchain from the
+[ghc-wasm-meta GitHub mirror](https://github.com/haskell-wasm/ghc-wasm-meta).
+The first command installs the same 9.12 toolchain as CI and replaces any existing
+`~/.ghc-wasm` directory. Skip it if you already have the toolchain.
+Set `SOURCE_URL` when running `vt100/build-web.sh` to add a source link to the footer.
 
 ```
-curl https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta/-/raw/master/bootstrap.sh | FLAVOUR=9.12 sh
+vt100/install-ghc-wasm.sh
 source ~/.ghc-wasm/env
 wasm32-wasi-cabal update
 vt100/build-web.sh

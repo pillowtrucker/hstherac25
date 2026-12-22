@@ -28,7 +28,7 @@ jobs:
 
       - name: Install GHC's WebAssembly toolchain
         run: |
-          curl -sSf https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta/-/raw/master/bootstrap.sh | FLAVOUR=9.12 sh
+          vt100/install-ghc-wasm.sh
           ~/.ghc-wasm/add_to_github_path.sh
 
       - name: Restore cached dependencies
