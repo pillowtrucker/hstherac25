@@ -169,7 +169,7 @@ common vt100-console
                       random >= 1.2.1.1,
                       stm
     include-dirs:     csrc, vt100/src
-    cc-options:       -std=c99 -Wall
+    cc-options:       -std=c11 -Wall
     c-sources:        csrc/Therac.c,
                       vt100/src/console.c,
                       vt100/src/serial.c
