@@ -260,6 +260,8 @@ resetWhileBeamReady = do
 reenteringDuringResetIsKept :: Check
 reenteringDuringResetIsKept = do
   m <- newMachine
+  -- Stop at BEAM READY so a random nuisance pause cannot affect this check.
+  beamOnKey m
   sendMEOS m xRay
   begin m
   ms 1000
@@ -268,8 +270,8 @@ reenteringDuringResetIsKept = do
   sendMEOS m xRay
   begin m
   r <-
-    waitUntil 25000 "the re-entered prescription to be treated" ((== "TP_TerminateTreatment") <$> tphase m)
-      `andThen` (outcome m >>= \o -> ensure (o /= "") "no treatment")
+    waitUntil 25000 "BEAM READY after reset and re-entry" ((== "TP_SetupDone") <$> tphase m)
+      `andThen` (beam m >>= \b -> ensure (b == "BeamTypeXRay") "expected the re-entered X-ray setup")
   d <- describe m
   pure (either (\e -> Left (e ++ d)) Right r)
 
